@@ -219,16 +219,26 @@ public partial class TextOutputGenerator
     }
 
     /// <summary>
-    /// Initializes a new instance of the list string class.
+    /// Writes the header followed by the text and an empty line.
     /// </summary>
-    /// <param name="list">The list.</param>
+    /// <param name="text">The text.</param>
     /// <param name="header">The header.</param>
-    /// <param name="IsHeaderWrappedWithEmptyLines">The is header wrapped with empty lines.</param>
     public void ListString(string text, string header)
     {
         Header(header);
         AppendLine(text);
         Builder.AppendLine();
+    }
+
+    /// <summary>
+    /// Writes the list with its header; unlike <see cref="List(IList{string}, string)"/> an empty list writes nothing.
+    /// </summary>
+    /// <param name="list">The items.</param>
+    /// <param name="header">The header.</param>
+    public void ListIfAny(IList<string> list, string header)
+    {
+        if (list.Count > 0)
+            List(list, header);
     }
 
     /// <summary>
